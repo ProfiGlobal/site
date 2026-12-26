@@ -104,6 +104,7 @@ body{font-size:.9375rem}
 .w{padding-inline:20px}body,.t p,.a p,.end p,.lead p{font-size:1rem}.t:not(.a,.end,.wide) p{font-size:.9375rem}
 .t{padding:16px}.a{padding:20px 18px}
 }
+footer .soc{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}.soc a{display:inline-flex;align-items:center;gap:10px;padding:9px 18px 9px 14px;border-radius:99px;background:var(--card2);color:var(--fg);text-decoration:none;font-weight:600;font-size:1rem;line-height:1.3}.soc a:hover{background:var(--mint);color:var(--ink)}.soc svg{width:20px;height:20px;fill:currentColor;flex:none}
 /* кроковий чек: плитка на сайті й сторінка /receipt/ */
 .rt{grid-column:span 3;position:relative;justify-content:center;gap:0;background:var(--mint);color:var(--ink);text-decoration:none;padding:26px 30px;min-height:218px}
 .rt h2{font-size:clamp(1.7rem,3vw,2.2rem);margin:0 0 .3em;letter-spacing:-.035em}.sys .rt h2{letter-spacing:0}.rt p{max-width:32ch}.rt h2,.rt p,.rt span{position:relative;z-index:1;margin-inline-end:310px}
