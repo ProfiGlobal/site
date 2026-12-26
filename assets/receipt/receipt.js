@@ -141,7 +141,7 @@
   if (!can) $('rc-share').hidden = true;
   $('rc-share').addEventListener('click', function () {
     if (!ready()) return;
-    var sum = vals().reduce(function (a, b) { return a + b; }, 0), text = D.t.sm.replace('{n}', new Intl.NumberFormat(loc).format(sum)) + '\n\uD83D\uDC5F ' + D.play;
+    var text = D.ask + '\n\n\uD83D\uDC5F ' + D.play;
     file(function (f) { navigator.share({ files: [f], text: text }).catch(function (e) { if (e.name !== 'AbortError') hold(); }); });
   });
   $('rc-save').addEventListener('click', function () {
