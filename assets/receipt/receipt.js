@@ -4,7 +4,7 @@
   function rng(seed) { return function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }; }
   function fmt(n, loc) { return new Intl.NumberFormat(loc, { useGrouping: true }).format(n).replace(/[\u00a0\u202f]/g, ' '); }
 
-  // Формат 4:5: у чатах і стрічках видно цілим, нічого не обрізається. Папір рівний: значок Google Play не можна нахиляти.
+  // Формат 4:5: у чатах і стрічках видно цілим, нічого не обрізається. Папір трохи похилений, а QR зі значком Google Play рівні: значок не можна нахиляти.
   function draw(cv, d) {
     var c = cv.getContext('2d'), t = d.t, F = d.font, rtl = d.rtl, sum = d.days.reduce(function (a, b) { return a + b; }, 0);
     cv.width = W; cv.height = H; c.direction = rtl ? 'rtl' : 'ltr';
@@ -12,7 +12,7 @@
     if (d.bg) { c.fillStyle = d.bg; c.fillRect(0, 0, W, H); }
 
     var pw = 880, ph = 1262, z = 20, teeth = pw / z;           // папір
-    c.save(); c.translate((W - pw) / 2 - 6, (H - ph) / 2 - 6);
+    var tilt = -0.022; c.save(); c.translate(W / 2 - 6, H / 2 - 6); c.rotate(tilt); c.scale(.985, .985); c.translate(-pw / 2, -ph / 2);
     function paper() {
       c.beginPath(); c.moveTo(0, 0);
       for (var i = 0; i < teeth; i++) { c.lineTo(i * z + z / 2, -12); c.lineTo((i + 1) * z, 0); }
@@ -75,8 +75,10 @@
     // низ: з одного боку статус і штрихкод, з другого QR прямо в Google Play і під ним офіційний значок тієї ж ширини
     var bg = d.badge, q = 250, bh = bg ? q * bg.naturalHeight / bg.naturalWidth : 74, top = y + 26, end = top + q + 19 + bh, qx = rtl ? L : R - q, n = Math.sqrt(d.qr.length), M = R - L - q - 40;
     function at(i) { return Math.round(i * q / n); }
-    for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) if (d.qr[i * n + j] === '1') c.fillRect(qx + at(j), top + at(i), at(j + 1) - at(j), at(i + 1) - at(i));
+    c.save(); c.translate(qx + q / 2, (top + end) / 2); c.rotate(-tilt); c.translate(-qx - q / 2, -(top + end) / 2);
+    for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) if (d.qr[i * n + j] === '1') c.fillRect(qx + at(j), top + at(i), at(j + 1) - at(j) + .7, at(i + 1) - at(i) + .7);
     if (bg) c.drawImage(bg, qx, end - bh, q, bh);
+    c.restore();
 
     var s = d.q[0] + [t.r0, t.r1, t.r2][sum < 21000 ? 0 : sum < 49000 ? 1 : 2] + d.q[1], fs = Math.max(42, Math.min(54, 54 * M / wid(s, 54)));
     txt(t.st, A, y = top + 24, 31, a1, 1, M);
