@@ -9,7 +9,7 @@
     cv.width = W; cv.height = H; c.direction = rtl ? 'rtl' : 'ltr';
     var r = rng(sum + 7);
     // тло
-    c.fillStyle = d.bg; c.fillRect(0, 0, W, H);
+    if (d.bg) { c.fillStyle = d.bg; c.fillRect(0, 0, W, H); }
 
     var pw = 760, ph = 1664, z = 20, teeth = pw / z;           // папір
     c.save();
@@ -108,7 +108,7 @@
   var df = new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'numeric' }), range;
   try { range = df.formatRange(dates[0], dates[6]); } catch (e) { range = df.format(dates[0]) + ' – ' + df.format(dates[6]); }
   range = range.replace(/[\u2009\u202f\u00a0]/g, ' ');
-  var key = 'rc-' + dates[6].toDateString(), color = 'mint', BG = { mint: ['#3ddc97', '#0a5046'], navy: ['#0a1530', '#2b4580'], taxi: ['#ffc93c', '#0a1530'] };
+  var key = 'rc-' + dates[6].toDateString(), off = document.createElement('canvas'), btns = [].slice.call(document.querySelectorAll('[data-bg]')), pick = btns[0];
   var ua = navigator.userAgent, inApp = /FBAN|FBAV|FB_IAB|Instagram|Bytedance|musical_ly|TikTok|Line\/|; wv\)/i.test(ua), mi = D.code === 'en' && /^en(-(US|GB))?$/i.test(navigator.language || '');
   var box = $('rc-days'), inputs = names.map(function (n, i) {
     var l = document.createElement('label'), s = document.createElement('span'), f = document.createElement('input');
@@ -119,17 +119,20 @@
   function digits(v) { return v.replace(/\p{Nd}/gu, function (ch) { var c = ch.codePointAt(0); while (/\p{Nd}/u.test(String.fromCodePoint(c - 1)) && ch.codePointAt(0) - c < 9) c--; return ch.codePointAt(0) - c; }).replace(/\D/g, '').slice(0, 6); }
   function own() { return inputs.some(function (f) { return f.value; }); }
   function vals() { return own() ? inputs.map(function (f) { return +f.value || 0; }) : SAMPLE; }
-  function draw() {
-    window.StepReceipt.draw(cv, { t: D.t, names: names, days: vals(), loc: loc, range: range, url: 'profiglobal.app/receipt', font: D.font, rtl: D.rtl, sys: D.sys, q: D.q, qr: D.qr, soles: D.soles, mi: mi, bg: BG[color][0], shadow: BG[color][1] });
+  function paint(to, see) {                                    // see: на сторінці темно-синє тло прозоре, у картинці завжди залите
+    var b = pick.dataset.bg;
+    window.StepReceipt.draw(to, { t: D.t, names: names, days: vals(), loc: loc, range: range, url: 'profiglobal.app/receipt', font: D.font, rtl: D.rtl, sys: D.sys, q: D.q, qr: D.qr, soles: D.soles, mi: mi, bg: see && pick === btns[0] ? null : b, shadow: pick.dataset.sh });
+    return to;
   }
+  function draw() { paint(cv, true); }
   inputs.forEach(function (f, i) {
     f.addEventListener('input', function () { var v = digits(f.value); if (v !== f.value) f.value = v; draw(); try { localStorage.setItem(key, JSON.stringify(inputs.map(function (x) { return x.value; }))); } catch (e) {} });
     f.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); inputs[i + 1] ? inputs[i + 1].focus() : f.blur(); } });
   });
-  document.querySelectorAll('[data-c]').forEach(function (b) { b.addEventListener('click', function () { color = b.dataset.c; document.querySelectorAll('[data-c]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); draw(); }); });
+  btns.forEach(function (b) { b.addEventListener('click', function () { pick = b; btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); draw(); }); });
   function ready() { if (own()) return true; box.classList.remove('ask'); void box.offsetWidth; box.classList.add('ask'); inputs[0].focus(); return false; }
-  function file(cb) { cv.toBlob(function (b) { cb(new File([b], 'walktally-receipt.png', { type: 'image/png' })); }, 'image/png'); }
-  function hold() { $('rc-img').src = cv.toDataURL('image/png'); $('rc-hold').hidden = false; }
+  function file(cb) { paint(off).toBlob(function (b) { cb(new File([b], 'walktally-receipt.png', { type: 'image/png' })); }, 'image/png'); }
+  function hold() { $('rc-img').src = paint(off).toDataURL('image/png'); $('rc-hold').hidden = false; }
   var can = false; try { can = !!(navigator.canShare && navigator.canShare({ files: [new File(['1'], 'a.png', { type: 'image/png' })] })); } catch (e) {}
   if (!can) $('rc-share').hidden = true;
   $('rc-share').addEventListener('click', function () {
@@ -143,7 +146,7 @@
   });
   $('rc-hold').addEventListener('click', function (e) { if (e.target.id !== 'rc-img') $('rc-hold').hidden = true; });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') $('rc-hold').hidden = true; });
-  try { var src = new URLSearchParams(location.search).get('s'), pl = document.querySelector('.no a'); if (src && /^[a-z0-9-]{1,20}$/.test(src)) pl.href = pl.href.replace('utm_source%3Dreceipt', 'utm_source%3D' + src); } catch (e) {}
+  try { var src = new URLSearchParams(location.search).get('s'), pl = document.querySelector('a.get'); if (src && /^[a-z0-9-]{1,20}$/.test(src)) pl.href = pl.href.replace('utm_source%3Dreceipt', 'utm_source%3D' + src); } catch (e) {}
   draw();
   if (document.fonts && document.fonts.load) Promise.all((D.t.to + D.t.nr + names.join('') + 'Aa1ĄкΩạ').split('').filter(function (x, i, a) { return a.indexOf(x) === i; }).map(function (ch) { return document.fonts.load('40px ' + D.font, ch); })).then(draw, draw);
 })();
