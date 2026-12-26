@@ -143,6 +143,7 @@
   });
   $('rc-hold').addEventListener('click', function (e) { if (e.target.id !== 'rc-img') $('rc-hold').hidden = true; });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') $('rc-hold').hidden = true; });
+  try { var src = new URLSearchParams(location.search).get('s'), pl = document.querySelector('.no a'); if (src && /^[a-z0-9-]{1,20}$/.test(src)) pl.href = pl.href.replace('utm_source%3Dreceipt', 'utm_source%3D' + src); } catch (e) {}
   draw();
   if (document.fonts && document.fonts.load) Promise.all((D.t.to + D.t.nr + names.join('') + 'Aa1ĄкΩạ').split('').filter(function (x, i, a) { return a.indexOf(x) === i; }).map(function (ch) { return document.fonts.load('40px ' + D.font, ch); })).then(draw, draw);
 })();
