@@ -13,6 +13,7 @@ var hero=D.querySelector('.hero');if(hero){if(getComputedStyle(hero).position=='
 function hat(img,w,dx,dy,rot,flip){var p=img.parentNode;if(getComputedStyle(p).position=='static')p.style.position='relative';var h=el('ny-h',HAT,p);function put(){var W=img.offsetWidth*w;h.style.width=W+'px';h.style.left=img.offsetLeft+img.offsetWidth*dx-W/2+'px';h.style.top=img.offsetTop+img.offsetHeight*dy-W*.72+'px';h.style.transform='rotate('+rot+'deg)'+(flip?' scaleX(-1)':'')}put();addEventListener('resize',put);addEventListener('load',put)}
 var b=D.querySelector('.brand img');if(b)hat(b,.82,.8,.14,20);
 var ph=D.querySelectorAll('.phones img');var fr=ph[ph.length-1];if(fr)hat(fr,.36,.1,.035,-18,1);
+D.querySelectorAll('svg.man').forEach(function(m){/* манпо: шапка на голові знака */m.style.overflow='visible';if(m.closest('.wk')){m.style.height='262px';m.style.marginTop='52px'}var g=m.querySelector('.bd')||m;g.insertAdjacentHTML('beforeend',HAT.replace(/ fill="([^"]+)"/g,' style="fill:$1;stroke:none"').replace('<svg ','<svg x="-108" y="-700" width="262" height="213" overflow="visible" '))});
 if(calm||!D.createElement('canvas').getContext)return;
 var c=D.createElement('canvas');c.className='ny-s';c.setAttribute('aria-hidden','true');D.body.appendChild(c);
 var g=c.getContext('2d'),W,H,R=Math.min(devicePixelRatio||1,1.5),F=[],last=0;
