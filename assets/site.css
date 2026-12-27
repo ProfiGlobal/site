@@ -160,3 +160,6 @@ footer .soc{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 1
 .hr{background:var(--card2);color:var(--fg)}.hr h2,.hr p,.hr span{position:relative;z-index:1;margin-inline-end:210px}.hr p{color:var(--mut)}.hr span{display:block;width:fit-content;margin-top:18px;color:var(--mint);font-weight:650}.hr img{position:absolute;inset-inline-end:22px;top:26px;width:190px;height:auto}
 @media (max-width:760px){.ha{grid-template-columns:minmax(0,1fr);border-radius:24px}.hi{padding:22px 20px 4px}.hi .ic{width:68px;height:68px;border-radius:16px}.hv{min-height:300px}.hv .phones img{width:180px}.hv .phones img:nth-child(1){inset-inline-end:14px;top:64px}.hv .phones img:nth-child(2){inset-inline-start:22px;inset-inline-end:auto;top:28px}.h2c{grid-template-columns:minmax(0,1fr);gap:10px}.hbk{border-radius:22px;padding:20px;min-height:200px}.hbk .man{height:120px}.hbk:not(.hr)>p,.hbk:not(.hr)>h2{margin-inline-end:104px}.hr h2,.hr p,.hr span{margin-inline-end:150px}.hr img{width:140px;inset-inline-end:16px}}
 /* довгі назви */.hr h2{font-size:clamp(1.4rem,2.3vw,1.85rem);overflow-wrap:anywhere;hyphens:auto}@media (max-width:900px){.hr h2,.hr p,.hr span{margin-inline-end:150px}.hr img{width:140px}.hr h2{font-size:1.4rem}}
+
+/* останній рядок без одинокого слова */
+.w p,.w li{text-wrap:pretty}
