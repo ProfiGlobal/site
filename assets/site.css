@@ -135,7 +135,8 @@ footer .soc{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 1
 .bl a{grid-column:span 2;display:flex;flex-direction:column;justify-content:space-between;gap:26px;min-height:270px;min-width:0;padding:24px;border-radius:28px;background:var(--card);color:var(--fg);text-decoration:none;position:relative;overflow:hidden}
 .bl a:nth-child(-n+2){grid-column:span 3;min-height:330px}
 .bl a:last-child:nth-child(3n){grid-column:1/-1;min-height:220px}.bl a:nth-last-child(2):nth-child(3n),.bl a:last-child:nth-child(3n+4){grid-column:span 3}
-.bl h2{margin:0;font-size:1.3rem;overflow-wrap:break-word}.bl a:nth-child(-n+2) h2{font-size:clamp(1.4rem,2.4vw,1.75rem)}.bl p{margin:.5em 0 0;font-weight:450;line-height:1.4;max-width:42ch}.bl a:hover h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em}
+.bl h2{margin:0;font-size:1.3rem;overflow-wrap:break-word}.bl a:nth-child(-n+2) h2{font-size:clamp(1.4rem,2.4vw,1.75rem)}.bl p{margin:.5em 0 0;font-weight:450;line-height:1.4;max-width:42ch}.bl .mh{position:absolute;inset-inline-end:20px;top:24px;height:92px;width:auto}[dir=rtl] .bl .mh{transform:scaleX(-1)}.bl a:nth-child(-n+2) .mh{top:108px;height:112px}.nx .bl a:nth-child(-n+2) .mh{top:22px;height:84px}
+.bl a:hover h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em}
 .bl .n{font-weight:700;letter-spacing:-.05em;line-height:.95;font-size:clamp(3rem,6.4vw,4.4rem);text-align:start}[dir=rtl] .bl .n{text-align:right}.bl .n small{font-size:.42em;letter-spacing:-.02em;margin-inline-start:.25em}
 .bl a:nth-child(-n+2) .n{font-size:clamp(3.6rem,8vw,5.6rem)}
 .bl .m{background:var(--mint);color:var(--ink)}.bl .b{background:var(--blue);color:#07122c}.bl .d{background:var(--deep);color:var(--lime)}.bl .l{background:var(--lime);color:#06403a}.bl .c{background:var(--card2)}
@@ -169,3 +170,4 @@ footer .soc{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 1
 .w p,.w li{text-wrap:pretty}
 
 @media (min-width:761px) and (max-width:960px){.nav{font-size:.9688rem;gap:2px}.nav a{padding:9px 13px}.lang summary{font-size:.9688rem}.top{column-gap:10px}}
+@media (max-width:760px){.bl a:nth-child(n):nth-child(n):nth-child(n){grid-column:auto}.bl a:nth-child(-n+2) .mh,.nx .bl a:nth-child(-n+2) .mh{height:76px;top:18px;inset-inline-end:14px}.bl .mh circle,.bl .mh g{display:none}.bl a.d.d .n{font-size:3rem}}
