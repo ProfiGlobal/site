@@ -67,9 +67,11 @@ $('r4').addEventListener('focusout',e=>{if(e.target.id==='gi'){const v=dig(e.tar
 $('r4').addEventListener('keydown',e=>{if(e.target.id==='gi'&&e.key==='Enter')e.target.blur()});
 /* хто */
 const hq=k=>{const[a,b,c]=X.q[k].split('*');const m=document.createElement('em');m.textContent=b;$('q').replaceChildren(a,m,c);$('w2').textContent=X.c[k]};
-/* своє ім'я: людина вписує сама, лишається тільки в її телефоні */
-const OI=X.n?X.k.indexOf(7):-1,NI=$('nm'),myn=()=>NI.value.replace(/[*{}<>]/g,'').replace(/\s+/g,' ').trim(),own1=()=>{let n=myn();if(L==='uk')n=n.replace(/^(Мого|Моєї|Моїх|Нашого|Нашої|Наших)(?= )/,m=>m.toLowerCase()).replace(/^до /i,'');X.l[OI]=n?say(X.n.l,{n}):X.n.c;X.q[OI]=say(X.n.q,{n:n||X.n.p});X.c[OI]=n?X.l[OI]:X.n.c;hq(OI)};if(NI){NI.oninput=own1;NI.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('a').focus()}}}
-X.c.forEach((n,k)=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.setAttribute('aria-pressed',k===0);b.onclick=()=>{S.w=k;hq(k);if(NI){$('ow').hidden=k!==OI;if(k===OI)NI.focus()}for(const x of $('who').children)x.setAttribute('aria-pressed',x===b)};$('who').append(b)});
+/* твій текст: пишеться просто в кнопці, лишається тільки в телефоні людини (Ігор 29.12 13:59) */
+const OI=X.n?X.k.indexOf(7):-1;let NI=null;const myn=()=>NI.value.replace(/[*{}<>]/g,'').replace(/\s+/g,' ').trim(),own1=()=>{let n=myn();if(L==='uk')n=n.replace(/^(Мого|Моєї|Моїх|Нашого|Нашої|Наших)(?= )/,m=>m.toLowerCase()).replace(/^до /i,'');X.l[OI]=n?say(X.n.l,{n}):X.n.c;X.q[OI]=say(X.n.q,{n:n||'…'});X.c[OI]=n?X.l[OI]:X.n.c;NI.size=Math.max(4,Math.min(20,(NI.value||NI.placeholder).length));hq(OI)};
+const pick1=(k,el)=>{S.w=k;hq(k);for(const x of $('who').children){const o=x===el;x.tagName==='LABEL'?x.classList.toggle('on',o):x.setAttribute('aria-pressed',o)}};
+X.c.forEach((n,k)=>{if(k===OI){const b=document.createElement('label'),i=NI=document.createElement('input');b.className='own1';i.id='nm';i.maxLength=28;i.placeholder=n;i.size=n.length;i.autocomplete='off';i.autocapitalize='words';i.spellcheck=false;i.enterKeyHint='next';i.setAttribute('aria-label',n);i.onfocus=()=>{pick1(k,b);own1()};i.oninput=own1;i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('a').focus()}};b.append(i);$('who').append(b);return}
+ const b=document.createElement('button');b.type='button';b.textContent=n;b.setAttribute('aria-pressed',k===0);b.onclick=()=>pick1(k,b);$('who').append(b)});
 /* міста */
 const HOME={uk:'UA',de:'DE',fr:'FR',es:'ES',it:'IT','pt-BR':'BR','pt-PT':'PT',pl:'PL',ro:'RO',bg:'BG',hr:'HR','sr-Latn':'RS',lt:'LT',fi:'FI',da:'DK',sv:'SE',nb:'NO',nl:'NL',cs:'CZ',hu:'HU',el:'GR',tr:'TR',fa:'IR',he:'IL',ur:'PK',hi:'IN',mr:'IN',bn:'BD',ta:'IN',te:'IN',ja:'JP',ko:'KR','zh-Hans':'CN','zh-Hant':'TW',vi:'VN',id:'ID',th:'TH'}[L];
 const MAP={'ł':'l','đ':'d','ø':'o','æ':'ae','ß':'ss','ı':'i','þ':'th','œ':'oe','ə':'e','ð':'d','ي':'ی','ى':'ی','ك':'ک','أ':'ا','إ':'ا','آ':'ا','ة':'ه'};
