@@ -135,6 +135,7 @@ footer .soc{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 1
 .bl a{grid-column:span 2;display:flex;flex-direction:column;justify-content:space-between;gap:26px;min-height:270px;min-width:0;padding:24px;border-radius:28px;background:var(--card);color:var(--fg);text-decoration:none;position:relative;overflow:hidden}
 .bl a:nth-child(-n+2){grid-column:span 3;min-height:330px}
 .bl a:last-child:nth-child(3n){grid-column:1/-1;min-height:220px}.bl a:nth-last-child(2):nth-child(3n),.bl a:last-child:nth-child(3n+4){grid-column:span 3}
+.bl a:nth-child(3):nth-last-child(3),.bl a:nth-child(4):nth-last-child(2){grid-column:span 3}.bl a:nth-child(5):last-child{grid-column:1/-1;min-height:210px}
 .bl h2{margin:0;font-size:1.3rem;overflow-wrap:break-word}.bl a:nth-child(-n+2) h2{font-size:clamp(1.4rem,2.4vw,1.75rem)}.bl p{margin:.5em 0 0;font-weight:450;line-height:1.4;max-width:42ch}.bl .mh{position:absolute;inset-inline-end:20px;top:24px;height:92px;width:auto}[dir=rtl] .bl .mh{transform:scaleX(-1)}.bl a:nth-child(-n+2) .mh{top:108px;height:112px}.nx .bl a:nth-child(-n+2) .mh{top:22px;height:84px}
 .bl a:hover h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em}
 .bl .n{font-weight:700;letter-spacing:-.05em;line-height:.95;font-size:clamp(3rem,6.4vw,4.4rem);text-align:start}[dir=rtl] .bl .n{text-align:right}.bl .n small{font-size:.42em;letter-spacing:-.02em;margin-inline-start:.25em}
