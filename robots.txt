@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /pg/
 
-Sitemap: https://profiglobal.app/sitemap.xml
+Sitemap: https://walktally.app/sitemap.xml
