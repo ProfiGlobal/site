@@ -172,3 +172,8 @@ footer .soc{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 1
 
 @media (min-width:761px) and (max-width:960px){.nav{font-size:.9688rem;gap:2px}.nav a{padding:9px 13px}.lang summary{font-size:.9688rem}.top{column-gap:10px}}
 @media (max-width:760px){.bl a:nth-child(n):nth-child(n):nth-child(n){grid-column:auto}.bl a:nth-child(-n+2) .mh,.nx .bl a:nth-child(-n+2) .mh{height:76px;top:18px;inset-inline-end:14px}.bl .mh circle,.bl .mh g{display:none}.bl a.d.d .n{font-size:3rem}}
+
+/* плитка «До мами» на головній */.hm{grid-column:1/-1;background:var(--deep);color:#eef3ff;min-height:210px;display:flex;flex-direction:column;justify-content:center}.hbk.hm h2{font-size:clamp(1.8rem,3.6vw,2.7rem);margin-inline-end:280px}.hm em{font-style:normal;color:#ff8f9b}.hbk.hm>p{color:var(--lime);max-width:46ch;margin-inline-end:280px}.hm .mh{position:absolute;inset-inline-end:34px;bottom:34px;height:142px;width:auto}[dir=rtl] .hm .mh{transform:scaleX(-1)}
+@media (max-width:760px){.hm{justify-content:flex-start;min-height:190px;padding-bottom:104px}.hbk.hm h2,.hbk.hm>p{margin-inline-end:0}.hm .mh{height:78px;bottom:18px;inset-inline-end:20px}.nav.n2{display:grid;grid-template-columns:auto auto;border-radius:26px;overflow:visible}.nav.n2 a{min-width:0;padding-inline:8px;white-space:normal}}
+@media (min-width:761px) and (max-width:1080px){.nav{font-size:.9375rem;gap:0}.nav a{padding:9px 11px}.nav a img{display:none}}
+@media (max-width:400px){.nav a{padding-inline:6px}}
