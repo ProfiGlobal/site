@@ -121,5 +121,12 @@
 "t": "т",
 "h": "н",
 "b": "в"
+},
+"about": "Напиши два міста: спершу своє, потім те, де живе Мама. Наприклад: Варшава Полтава.\n\nПорахую, скільки до неї кроків і за скільки днів дійдеш пішки 👟",
+"short": "Порахую, скільки кроків до Мами. Напиши два міста: Варшава Полтава 👟\n\nКрокомір WalkTally: walktally.app",
+"photo": "/assets/mama/og/bot.jpg",
+"app": {
+"text": "Крокомір WalkTally 👟",
+"url": "https://play.google.com/store/apps/details?id=com.walktally.app&hl=uk&referrer=utm_source%3Dtelegram%26utm_medium%3Dbot"
 }
 }
